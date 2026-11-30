@@ -1,0 +1,19 @@
+# Tool overrides for hosts with an old glibc (EL9, glibc 2.34). Deployed to
+# ~/.config/mise/config.legacy.toml by `mise -E legacy dot apply` and selected
+# by miserc.toml (env = ["legacy"]).
+[settings]
+cargo.binstall = false
+# Prebuilt releases of these need a newer glibc than EL9; the cargo: builds below replace them.
+disable_tools = ["atuin", "gping", "tree-sitter"]
+
+# /tmp is noexec on hosts that have a $LOCALHOME; use $LOCALHOME/tmp there and
+# leave TMPDIR as it was everywhere else.
+[env]
+TMPDIR = "{% if env.LOCALHOME %}{{ env.LOCALHOME }}/tmp{% else %}{{ env.TMPDIR | default(value='/tmp') }}{% endif %}"
+
+[tools]
+rust = "stable"
+# Prebuilt binaries for these need GLIBC_2.39 (EL9 has 2.34), so build from source.
+"cargo:atuin" = "latest"
+"cargo:gping" = "latest"
+"cargo:tree-sitter-cli" = "latest"

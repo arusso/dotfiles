@@ -1,0 +1,5 @@
+# Overlay for hosts with an old glibc (EL9): loaded only with
+#   mise -E legacy dot apply          (or MISE_ENV=legacy)
+[dotfiles]
+"~/.config/mise/config.legacy.toml" = { source = "mise/legacy.toml" }
+"~/.config/mise/miserc.toml"        = { source = "mise/miserc.legacy.toml" }
