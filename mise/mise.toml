@@ -6,6 +6,7 @@ minimum_release_age = "3d"
 [tools]
 # mise can't install on macos/x64 so we limit it to where it can install
 atuin = { version = "latest", os = ["linux", "macos/arm64"] }
+bat = "latest"
 bottom = "latest"
 ctop = "latest"
 delta = "latest"
@@ -28,6 +29,7 @@ krew = "latest"
 kubectl = "1.32"
 kustomize = "latest"
 lua-language-server = "latest"
+"cargo:lolcat" = "latest"
 neovim = "latest"
 node = "lts"
 "npm:vscode-langservers-extracted" = "latest"
@@ -40,6 +42,7 @@ starship = "latest"
 taplo = "latest"
 tmux = "latest"
 tree-sitter = "latest"
+"aqua:fujiapple852/trippy" = "latest"
 upx = { version = "latest", os = ["linux"] }
 uv = "latest"
 
