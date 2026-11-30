@@ -15,11 +15,8 @@ nogit/
 
 # development
 *.retry
-.python-version
 *.pyc
-.ruby-version
 .rbenv-gemsets
-.go-version
 go.work
 go.work.sum
 
@@ -31,14 +28,9 @@ terraform.tfstate.backup
 secret.tf
 creds.tf
 crash.*.log
-.terraform-version
 
 # Coding Agents
 .claude/settings.local.json
 
 # superpowers plugin for claude/codex/...
 docs/superpowers/specs/
-
-
-# claude code
-**/.claude/settings.local.json
