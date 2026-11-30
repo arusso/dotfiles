@@ -2,6 +2,7 @@
 [settings]
 idiomatic_version_file_enable_tools = ["go", "python"]
 minimum_release_age = "3d"
+ceiling_paths = ["/home", "/Users"]
 
 [tools]
 # mise can't install on macos/x64 so we limit it to where it can install
