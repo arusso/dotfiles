@@ -67,3 +67,16 @@ uv = "latest"
 "brew-cask:1password-cli" = { version = "latest", os = ["macos"] }
 "brew-cask:cmux" = { version = "latest", os = ["macos"] }
 "brew-cask:font-jetbrains-mono-nerd-font" = { version = "latest", os = ["macos"] }
+
+# Rebuild the font cache after fonts are deployed (see the xkcd-script entry in
+# the repo's mise.toml). A no-op where fc-cache is absent, e.g. macOS.
+[tasks."fonts:refresh"]
+description = "Rebuild the fontconfig and matplotlib font caches"
+run = '''
+command -v fc-cache >/dev/null || exit 0
+fc-cache -f ~/.local/share/fonts
+rm -rf ~/.cache/matplotlib
+'''
+
+[bootstrap.hooks]
+post-dotfiles = "mise run fonts:refresh"
