@@ -26,18 +26,38 @@ gnupg/ misc/     gpg.conf; curlrc, gemrc, inputrc
 
 ## Install on a new machine
 
+On a host that has a work repo (`dotfiles-pixar`), don't follow this section: that
+repo clones this one to `~/cfg` and applies it. Use its README instead.
+
 ```sh
-git clone <repo> ~/cfg && cd ~/cfg
+git clone git@github.com:arusso/dotfiles.git ~/cfg && cd ~/cfg
 # install mise: `brew install mise` (macOS) or `curl https://mise.run | sh` (Linux)
 mise trust
 mise dot apply --dry-run     # review
-mkdir -m 700 -p ~/.gnupg     # so gpg doesn't complain about permissions
 mise dot apply               # add --force if default files (~/.bashrc, ...) exist
 ```
 
 `apply` refuses to overwrite existing files unless you pass `--force`, so on a
 fresh EL host expect to need it for the stock `~/.bashrc`, `~/.bash_profile`
-and `~/.profile`. Re-running `apply` is safe.
+and `~/.profile`. Re-running `apply` is safe. `~/.gnupg` is set to mode 0700 by
+the `permissions` entry in `mise.toml`; if gpg still complains on the first run,
+run `mise dot apply` a second time.
+
+### Backing up files before `--force`
+
+`scripts/backup-conflicts` archives every existing file that `mise dot apply --force`
+would overwrite (the entries `mise dot status --json` reports as `differs`):
+
+```sh
+scripts/backup-conflicts ~/cfg      # run before the forced apply
+mise dot apply --force
+```
+
+The archive is `~/.config/dotfiles/backups/pre-apply-<YYYYMMDD-HHMMSS>.tar.gz`
+(directory mode 700, archive mode 600). List it with `tar -tzvf <archive>` and
+restore with `tar -xzpf <archive> -C ~`, which puts each file back at its original
+path (symlinks are stored as links). Nothing is written when no file conflicts.
+The work repo's bootstrap task runs this automatically.
 
 Open a new shell afterwards. Runtimes come from mise: add them to
 `~/.config/mise/config.toml` (`mise use -g go@1.27`).

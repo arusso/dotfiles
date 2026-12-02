@@ -35,5 +35,8 @@
 
 # misc
 "~/.gnupg/gpg.conf" = { source = "gnupg/gpg.conf" }
+# permissions-only: sets the mode but does not create the directory, so it only
+# applies once the gpg.conf link above has created it (a second apply at the latest)
+"~/.gnupg"          = { permissions = "0700" }
 "~/.curlrc"         = { source = "misc/curlrc" }
 "~/.gemrc"          = { source = "misc/gemrc" }
