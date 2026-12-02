@@ -41,9 +41,11 @@ export SSH_AGENT_QUIET="${SSH_AGENT_QUIET:-yes}"
 # prevents breakage of agent forwarding when using terminal multiplexors like
 # tmux and screen.
 setup_ssh_env() {
+  # Nothing to link to without an agent socket. An empty SSH_AUTH_SOCK would
+  # make ln create .ssh_auth_sock in the current directory.
+  [[ -n "$SSH_AUTH_SOCK" ]] || return 0
   if [[ $SSH_AUTH_SOCK != "$SSH_AGENT_SSH_AUTH_SOCK" ]]; then
-    rm -f $SSH_AGENT_SSH_AUTH_SOCK
-    ln -sf $SSH_AUTH_SOCK $SSH_AGENT_SSH_AUTH_SOCK
+    ln -sfn -- "$SSH_AUTH_SOCK" "$SSH_AGENT_SSH_AUTH_SOCK"
     export SSH_AUTH_SOCK=$SSH_AGENT_SSH_AUTH_SOCK
   fi
 }
