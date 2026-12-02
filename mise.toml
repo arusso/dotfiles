@@ -40,3 +40,21 @@
 "~/.gnupg"          = { permissions = "0700" }
 "~/.curlrc"         = { source = "misc/curlrc" }
 "~/.gemrc"          = { source = "misc/gemrc" }
+
+# Linux only: per-user font dir, which fontconfig scans without root. The
+# caches are rebuilt by the fonts:refresh task (mise/mise.toml), which runs as a
+# post-dotfiles hook.
+[dotfiles."~/.local/share/fonts/xkcd-script.ttf"]
+source = "misc/fonts/xkcd-script.ttf"
+mode = "copy"
+variants = [{ os = "linux" }]
+
+[dotfiles."~/.local/share/fonts/xkcd.ttf"]
+source = "misc/fonts/xkcd.ttf"
+mode = "copy"
+variants = [{ os = "linux" }]
+
+[dotfiles."~/.local/share/fonts/Humor-Sans.ttf"]
+source = "misc/fonts/Humor-Sans.ttf"
+mode = "copy"
+variants = [{ os = "linux" }]
