@@ -30,7 +30,8 @@
 "~/.config/atuin/config.toml" = { source = "atuin/config.toml" }
 
 # mise itself (shared tools and macOS-only brew packages)
-"~/.config/mise/mise.toml" = { source = "mise/mise.toml" }
+"~/.config/mise/mise.toml"   = { source = "mise/mise.toml" }
+"~/.config/mise/miserc.toml" = { source = "mise/miserc.toml" }
 
 # misc
 "~/.gnupg/gpg.conf" = { source = "gnupg/gpg.conf" }

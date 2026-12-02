@@ -1,1 +1,5 @@
+# Replaces miserc.toml under `mise -E legacy dot apply`, so it repeats env_sets.
 env = ["legacy"]
+
+[env_sets]
+work_legacy = ["work", "legacy"]

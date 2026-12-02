@@ -11,11 +11,12 @@ Personal and work shell/editor configuration for macOS and Enterprise Linux
 
 ```
 mise.toml        what gets linked where (the source of truth for deployment)
-mise.<env>.toml  optional per-role overlays, used with `mise -E <env>` (e.g. work)
+mise.<env>.toml  optional per-role overlays, used with `mise -E <env>` (e.g. legacy)
 mise/            global mise config: mise.toml (all hosts; macOS-only brew packages use `os = ["macos"]`)
 zsh/             zshrc, d/ (numbered init snippets), func/, completion/
 bash/            bashrc, bash_profile, profile, d/ (older, minimal)
 git/             gitconfig, gitignore, commit-template, bin/ (git-*)
+scripts/         executables run from the checkout, not deployed (e.g. backup-conflicts)
 .mailmap         author mapping for this repo only (git reads it from the repo root)
 vim/  nvim/      vimrc + ftplugin; Neovim (lazy.nvim, see nvim/README.md)
 tmux/  ghostty/  terminal config
@@ -51,6 +52,21 @@ There are two layers; use whichever fits:
    (aliases, PATH additions).
 2. **Whole files**: add `mise.<env>.toml` next to `mise.toml` and deploy with
    `mise -E <env> dot apply` to link or write extra/different files for a role.
+
+### mise envs
+
+`mise/miserc.toml` (deployed to `~/.config/mise/miserc.toml`) defines `env_sets`,
+named groups of envs. `mise/miserc.local.toml` is not in this repo: a host-specific
+layer such as a private work repo can deploy `~/.config/mise/miserc.local.toml`, which
+mise merges over `miserc.toml`, to select an env (`env = ["work"]`) without this repo
+knowing about it.
+
+- `legacy`: hosts with an old glibc (EL9). `mise -E legacy dot apply` deploys
+  `config.legacy.toml` (tool overrides) and a `miserc.toml` selecting it. Selecting
+  it by hand: `env = ["legacy"]`.
+- `work_legacy`: an `env_set` (`["work", "legacy"]`) for a legacy host that also gets
+  the work layer. The work repo does not pick it automatically: on such a host set
+  `env = ["work_legacy"]` in `~/.config/mise/miserc.local.toml`.
 
 ## Options
 

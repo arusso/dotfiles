@@ -10,11 +10,12 @@ Personal + work dotfiles for **macOS and Enterprise Linux (EL)**, zsh-first with
 
 ```
 mise.toml          dotfile map for `mise dot` (target -> source). Source of truth for deployment.
-mise.<env>.toml    optional overlays, e.g. mise.work.toml, used with `mise -E <env> dot ...`
-mise/              global mise config: mise.toml (tools, all hosts; macOS-only brew packages use `os = ["macos"]`)
+mise.<env>.toml    optional overlays, e.g. mise.legacy.toml, used with `mise -E <env> dot ...`
+mise/              global mise config: mise.toml (tools, all hosts; macOS-only brew packages use `os = ["macos"]`), miserc.toml (env_sets)
 zsh/               zshrc, d/ (numbered init snippets), func/ (fpath), completion/
 bash/              bashrc, bash_profile, profile, d/ (older/minimal; not the primary shell)
 git/               gitconfig, gitignore, commit-template, git-completion.bash, bin/ (git-* scripts)
+scripts/           executables run from the checkout, not deployed (e.g. backup-conflicts, run before a forced `mise dot apply`)
 .mailmap           this repo's author mapping (git only reads it from the repo root)
 nvim/  vim/  tmux/  ghostty/  starship/  atuin/  gnupg/  misc/   per-tool config
 ```
@@ -43,6 +44,8 @@ mise provides go, node, python, rust, uv, kubectl, fzf, eza, etc. (`mise/mise.to
 - `ATUIN_ENABLE`, `PYENV_ENABLE`, `RBENV_ENABLE`, `GOENV_ENABLE` (legacy fallbacks)
 
 Per-host/per-role differences go in those config files (shell-level) or a `mise.<env>.toml` overlay (whole files). Do not hardcode host names in the repo.
+
+Work-specific content does not belong in this public repo. It lives in a separate private repo that clones this one (`[bootstrap.repos]`) and adds the `work` env (`~/.config/mise/config.work.toml`) and `env = ["work"]` in `~/.config/mise/miserc.local.toml`, which merges over the `miserc.toml` deployed from here. Keep the `env_sets` in `mise/miserc.toml` free of anything that assumes the work layer exists.
 
 ## Neovim Architecture
 

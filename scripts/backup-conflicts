@@ -1,0 +1,35 @@
+#!/bin/sh
+# Archive existing files that `mise dot apply --force` would overwrite.
+# Usage: backup-conflicts [repo]   (default ~/cfg)
+#
+# Run it before a forced apply. Restore with: tar -xzpf <archive> -C ~
+set -eu
+
+repo=${1:-$HOME/cfg}
+dest=${DOTFILES_BACKUP_DIR:-$HOME/.config/dotfiles/backups}
+archive="$dest/pre-apply-$(date +%Y%m%d-%H%M%S).tar.gz"
+
+# `differs` entries whose target is on disk; ~ expanded. Paths with spaces are not handled.
+targets=$(mise -C "$repo" dot status --json |
+  awk '/"target":/ { t = $2; gsub(/[",]/, "", t) }
+       /"state": "differs"/ { print t }' |
+  sed "s|^~|$HOME|")
+
+existing=
+for f in $targets; do
+  if [ -e "$f" ] || [ -L "$f" ]; then
+    existing="$existing ${f#"$HOME"/}"
+  fi
+done
+
+if [ -z "$existing" ]; then
+  echo "backup-conflicts: nothing to back up"
+  exit 0
+fi
+
+mkdir -p "$dest"
+chmod 700 "$dest"
+# paths are relative to $HOME, so extracting with -C ~ restores them in place
+tar -czpf "$archive" -C "$HOME" $existing
+chmod 600 "$archive"
+echo "backup-conflicts: saved$existing -> $archive"

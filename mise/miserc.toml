@@ -1,0 +1,2 @@
+[env_sets]
+work_legacy = ["work", "legacy"]
