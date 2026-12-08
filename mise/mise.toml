@@ -46,6 +46,8 @@ tree-sitter = "latest"
 "aqua:fujiapple852/trippy" = "latest"
 upx = { version = "latest", os = ["linux"] }
 uv = "latest"
+"aqua:dev.yorhel.nl/ncdu" = "2.9.1"
+step = "latest"
 
 # Homebrew taps are only a name -> URL lookup, so they are harmless on Linux.
 [bootstrap.brew.taps]
