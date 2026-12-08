@@ -46,7 +46,7 @@ tree-sitter = "latest"
 "aqua:fujiapple852/trippy" = "latest"
 upx = { version = "latest", os = ["linux"] }
 uv = "latest"
-"aqua:dev.yorhel.nl/ncdu" = "2.9.1"
+"aqua:dev.yorhel.nl/ncdu" = { version = "2.9.1", os = ["linux"] }
 step = "latest"
 git-cliff = "latest"
 
@@ -62,6 +62,7 @@ git-cliff = "latest"
 "brew:ffmpeg" = { version = "latest", os = ["macos"] }
 "brew:git-graph" = { version = "latest", os = ["macos"] }
 "brew:mactop" = { version = "latest", os = ["macos"] }
+"brew:ncdu" = { version = "latest", os = ["macos"] }
 "brew:mise" = { version = "latest", os = ["macos"] }
 "brew:mtr" = { version = "latest", os = ["macos"] }
 "brew:securitypedant/octomon/octomon" = { version = "latest", os = ["macos"] }
