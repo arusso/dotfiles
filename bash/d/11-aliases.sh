@@ -12,3 +12,6 @@ fi
 alias please='sudo !!'
 alias vi='/usr/bin/vim'
 alias mux='tmuxifier'
+
+# m: short for mise. The work layer redefines it via ~/.config/dotfiles/local.sh.
+alias m='mise'

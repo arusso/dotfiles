@@ -11,3 +11,6 @@ else
   alias ls='ls -ahGF'
   alias ll='ls -alhGF'
 fi
+
+# m: short for mise. The work layer redefines it via ~/.config/dotfiles/local.sh.
+alias m='mise'
