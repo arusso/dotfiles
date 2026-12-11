@@ -67,7 +67,7 @@ filter_mode_shell_up_key_binding = "session"
 
 ## the maximum number of lines the interface should take up
 ## set it to 0 to always go full screen
-# inline_height = 0
+inline_height = 16
 
 ## Invert the UI - put the search bar at the top , Default to `false`
 # invert = false
@@ -206,3 +206,8 @@ enabled = true
 [daemon]
 enabled = true
 autostart = true
+
+[tmux]
+enabled = true
+width = "80%"
+height = "60%"
