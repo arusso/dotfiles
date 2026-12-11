@@ -40,7 +40,7 @@ update_check = false
 
 ## which search mode to use
 ## possible values: prefix, fulltext, fuzzy, skim
-# search_mode = "fuzzy"
+search_mode = "daemon-fuzzy"
 
 ## which filter mode to use
 ## possible values: global, host, session, directory
@@ -199,3 +199,10 @@ name = "autumn"
 [colors]
 AlertInto = "green"
 Guidance = "#888844"
+
+[threads]
+enabled = true
+
+[daemon]
+enabled = true
+autostart = true
