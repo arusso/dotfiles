@@ -49,6 +49,7 @@ uv = "latest"
 "aqua:dev.yorhel.nl/ncdu" = { version = "2.9.1", os = ["linux"] }
 step = "latest"
 git-cliff = "latest"
+glab = "latest"
 
 # Homebrew taps are only a name -> URL lookup, so they are harmless on Linux.
 [bootstrap.brew.taps]
